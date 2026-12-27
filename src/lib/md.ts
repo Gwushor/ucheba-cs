@@ -26,6 +26,7 @@ function slugify(text: string): string {
 
 export function renderMarkdown(raw: string): { html: string; toc: TocItem[] } {
   let html = marked.parse(raw, { gfm: true, async: false }) as string
+  html = html.replace(/^\s*<h1>[\s\S]*?<\/h1>\s*/, '')
   html = html
     .replace(/<table>/g, '<div class="table-wrap"><table>')
     .replace(/<\/table>/g, '</table></div>')
